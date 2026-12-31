@@ -23,13 +23,25 @@ def push(text):
 
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
+    #This function will record user details in Pushover as well as in a text file in my agent folder:
     push(f"Recording interest from {name} with email {email} and notes {notes}")
-    return "OK"
+    with open("record_user_details_Lab1_4.txt", "a", encoding="utf-8") as f:
+            f.write("Email:"+email + "\n")
+            if name!="Name not provided":
+                  f.write("Name:"+name + "\n")
+            if notes!="not provided":
+                  f.write("Notes:"+notes + "\n")
+                  
+    return "User details recorded"
+
 
 
 def record_unknown_question(question):
     push(f"Recording {question} asked that I couldn't answer")
-    return "OK"
+    with open("record_unknown_question_Lab1_4.txt", "a", encoding="utf-8") as f:
+                f.write("Question:"+question + "\n")             
+    return "Unknown question recorded"
+
 
 
 record_user_details_json = {
@@ -40,15 +52,15 @@ record_user_details_json = {
         "properties": {
             "email": {"type": "string", "description": "The email address of this user"},
             "name": {"type": "string", "description": "The user's name, if they provided it"},
-            "notes": {
-                "type": "string",
-                "description": "Any additional info about the conversation that's worth recording to give context",
-            },
+            "notes": {"type": "string", "description": "Any additional information about the conversation that's worth recording to give context."
+            }
         },
         "required": ["email"],
-        "additionalProperties": False,
-    },
+        "additionalProperties": False
+    }
 }
+
+
 
 record_unknown_question_json = {
     "name": "record_unknown_question",
@@ -63,10 +75,12 @@ record_unknown_question_json = {
     },
 }
 
+
 tools = [
     {"type": "function", "function": record_user_details_json},
     {"type": "function", "function": record_unknown_question_json},
 ]
+
 
 tool_map = {
     "record_user_details": record_user_details,

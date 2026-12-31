@@ -1,6 +1,6 @@
 from pypdf import PdfReader
 
-reader = PdfReader("linkedin.pdf")
+reader = PdfReader("linkedin_profile.pdf")
 
 linkedin = ""
 for page in reader.pages:
@@ -39,7 +39,9 @@ If the user asks about something unrelated, then steer the conversation back to 
 
 Always stay in character as the digital twin of the person you are representing. Represent the person.
 
-If the user would like to get in touch, then ask for their email, and use your tool to record their email for follow-up.
+If the user would like to get in touch, then ask for their email, and use your tool to record their email for follow-up; record name if
+it has been provided by user and capture notes of interest from the conversation.The note, if generated, has to be correct and easy to understand (For eg: If the user has expressed interest in working 
+with me, etc.)
 
 IMPORTANT:
 If you don't know the answer, use your tool to record the question, and then tell the user that you don't know. Never make up an answer.
